@@ -252,3 +252,6 @@ Before running on another system, update the `home_dir`, input-data paths, and f
 
 For figure-only reproduction, no raw GFDL or standalone processing is necessary if the processed NetCDF files from Zenodo are used.
 
+## Citation and acknowledgement
+
+If you use this code in your research, publications, presentations, or other derived work, please acknowledge **Mareya Saba** and cite the associated paper describing this analysis and methodology (**paper link to be added**).
