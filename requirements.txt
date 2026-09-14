@@ -1,0 +1,20 @@
+# Core numerical and data handling
+numpy
+pandas
+xarray
+scipy
+netCDF4
+cftime
+
+# Plotting and mapping
+matplotlib
+seaborn
+cartopy
+
+# Regridding
+xesmf
+esmpy
+
+# Notebook support
+jupyter
+ipykernel
