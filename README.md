@@ -11,7 +11,7 @@ The repository is split into two main parts:
 
 The GFDL AM4/CM4 model output used in this study, the AM4 standalone radiative-transfer experiment files, and the processed/post-processed NetCDF files used by the figure-generation scripts are available from the project data archive:
 
-**[Zenodo data archive](https://zenodo.com/mareya_data)**
+**[Zenodo data archive](https://doi.org/10.5281/zenodo.22284130)**
 
 The processed NetCDF files are the easiest starting point if the goal is simply to reproduce the paper figures. The raw/model and standalone files are provided for users who want to rerun the processing workflow from an earlier stage.
 
@@ -252,6 +252,20 @@ Before running on another system, update the `home_dir`, input-data paths, and f
 
 For figure-only reproduction, no raw GFDL or standalone processing is necessary if the processed NetCDF files from Zenodo are used.
 
-## Citation and acknowledgement
+## How to cite
 
-If you use this code in your research, publications, presentations, or other derived work, please acknowledge **Mareya Saba** and cite the associated paper describing this analysis and methodology (**paper link to be added**).
+If you use this code in your research, publications, presentations, or other derived work, please cite the paper, the archived version of the code, and the data archive.
+
+**Paper (TO BE FINALIZED)**
+
+> Saba, M., Paynter, D., Ramaswamy, V., & Kramer, R. (<YEAR>). Biases in the diurnal cycle of Earth's outgoing longwave radiation in the GFDL AM4 and CM4 models. *<JOURNAL>*. https://doi.org/<PAPER_DOI>
+
+**Code**
+
+> Saba, M. (2026). Diurnal-Cycle-OLR-GFDL (Version v1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.22754404
+
+This DOI refers to release **v1.0.0** of this repository, which is the version of the code used to produce the results and figures in the manuscript. Later versions of the repository may differ.
+
+**Data**
+
+> Saba, M., Paynter, D., Ramaswamy, V., & Kramer, R. (2026). Biases in the diurnal cycle of Earth's outgoing longwave radiation in the GFDL AM4 and CM4 models (Data) (Version v1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.22284130
