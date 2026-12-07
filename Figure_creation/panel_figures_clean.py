@@ -16,14 +16,12 @@ import cartopy as cp
 import string
 from matplotlib.gridspec import GridSpec
 
-home_dir = '/archive/Mareya.Saba/Saved_output_analysis/Project_diurnal_OLR/'
+from data_paths import HOME_DIR as home_dir
 figures_path = '/archive/Mareya.Saba/Saved_output_analysis/Project_diurnal_OLR/Figures/Generals_figures'
 
 
-# Defaults matching the current CERES full_result() NetCDF workflow.
-CERES_EDITION = '4.1'
-CERES_TIME_FREQ = '1h'
-CERES_YEAR_RANGE = (2000, 2014)
+# CERES edition / years and all file paths are set in data_paths.py
+from data_paths import ceres_olr_nc as _ceres_olr_nc, gfdl_olr_nc as _cm4_am4_olr_nc
 
 
 def _load_nc_variable(path, variable):
@@ -39,48 +37,6 @@ def _load_nc_variable(path, variable):
             f'Available variables: {list(ds.data_vars)}'
         )
 
-
-def _cm4_am4_olr_nc(model, sky_dir, ext_var, season, removed=False):
-    suffix = '-removed' if removed else ''
-    return (
-        f'{home_dir}/CM4_AM4_Output/OLR/{sky_dir}/'
-        f'{model}-{ext_var}-{season}-diurnal{suffix}.nc'
-    )
-
-
-def _ceres_olr_nc(sky_dir, ext_var, season, removed=False, regridded=False, adj=False):
-    """
-    Resolve CERES OLR/OLR_Adj NetCDF filenames.
-    """
-    base_dir = 'OLR_Adj' if adj else 'OLR'
-    base = f'{home_dir}/CERES_Output/{base_dir}/{sky_dir}'
-
-    if regridded:
-        base = f'{base}/Regridded'
-        if adj:
-            suffix = '-diurnal-nolst-removed-rg.nc' if removed else '-diurnal-nolst-rg.nc'
-        else:
-            suffix = '-diurnal-removed-rg.nc' if removed else '-diurnal-rg.nc'
-        return f'{base}/ceres1hm-{ext_var}-{season}{suffix}'
-
-    if adj:
-        suffix = '-diurnal-nolst-removed.nc' if removed else '-diurnal-nolst.nc'
-        return f'{base}/ceres1hm-{ext_var}-{season}{suffix}'
-
-    year_tag = (
-        f'{int(CERES_YEAR_RANGE[0])}-{int(CERES_YEAR_RANGE[1])}'
-        if CERES_YEAR_RANGE is not None
-        else 'all-years'
-    )
-    file_tag = f'Ed{CERES_EDITION}_{CERES_TIME_FREQ}_{year_tag}'
-    suffix = '-diurnal-removed.nc' if removed else '-diurnal.nc'
-    versioned = f'{base}/ceres1hm-{ext_var}-{file_tag}-{season}{suffix}'
-
-    if os.path.exists(versioned):
-        return versioned
-
-    legacy_suffix = '-diurnal-removed.nc' if removed else '-diurnal.nc'
-    return f'{base}/ceres1hm-{ext_var}-{season}{legacy_suffix}'
 
 def shift_cmap(cmap, frac):
     """Shifts a colormap by a certain fraction.

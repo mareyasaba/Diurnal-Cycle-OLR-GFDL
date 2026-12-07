@@ -9,13 +9,11 @@ import numpy as np
 import seaborn as sns
 import os
 
-home_dir = '/archive/Mareya.Saba/Saved_output_analysis/Project_diurnal_OLR/'
+from data_paths import HOME_DIR as home_dir
 
 
-# Defaults matching the current CERES full_result() NetCDF workflow.
-CERES_EDITION = '4.1'
-CERES_TIME_FREQ = '1h'
-CERES_YEAR_RANGE = (2000, 2014)
+# CERES edition / years and all file paths are set in data_paths.py
+from data_paths import ceres_olr_nc as _ceres_olr_nc, gfdl_olr_nc as _cm4_am4_olr_nc
 
 
 def _load_nc_variable(path, variable):
@@ -29,35 +27,6 @@ def _load_nc_variable(path, variable):
             f'Neither "{variable}" nor "{removed_name}" found in {path}. '
             f'Available variables: {list(ds.data_vars)}'
         )
-
-
-def _cm4_am4_olr_nc(model, sky_dir, ext_var, season, removed=False):
-    suffix = '-removed' if removed else ''
-    return (
-        f'{home_dir}/CM4_AM4_Output/OLR/{sky_dir}/'
-        f'{model}-{ext_var}-{season}-diurnal{suffix}.nc'
-    )
-
-
-def _ceres_olr_nc(sky_dir, ext_var, season, removed=False, adj=False):
-    base_dir = 'OLR_Adj' if adj else 'OLR'
-    base = f'{home_dir}/CERES_Output/{base_dir}/{sky_dir}'
-
-    if adj:
-        suffix = '-diurnal-nolst-removed.nc' if removed else '-diurnal-nolst.nc'
-        return f'{base}/ceres1hm-{ext_var}-{season}{suffix}'
-
-    year_tag = (
-        f'{int(CERES_YEAR_RANGE[0])}-{int(CERES_YEAR_RANGE[1])}'
-        if CERES_YEAR_RANGE is not None else 'all-years'
-    )
-    file_tag = f'Ed{CERES_EDITION}_{CERES_TIME_FREQ}_{year_tag}'
-    suffix = '-diurnal-removed.nc' if removed else '-diurnal.nc'
-    versioned = f'{base}/ceres1hm-{ext_var}-{file_tag}-{season}{suffix}'
-    if os.path.exists(versioned):
-        return versioned
-    legacy_suffix = '-diurnal-removed.nc' if removed else '-diurnal.nc'
-    return f'{base}/ceres1hm-{ext_var}-{season}{legacy_suffix}'
 
 
 def _load_olr_field(model, sky, season, variable, removed=False, adj_all=False, adj_clr=False):
