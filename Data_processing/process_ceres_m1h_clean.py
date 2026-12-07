@@ -45,7 +45,7 @@ def load_ceres_file(time_freq, edition, year_range):
         ds: xarray Dataset with the concatenated CERES data
     """
     
-    ceres_dir = f'/archive/Mareya.Saba/Data/CERES/Radiation_M1H_Ed{edition}'
+    ceres_dir = f'/archive/Mareya.Saba/Data/CERES/SYN_hourly/Radiation_M1H_Ed{edition}'
     
     if time_freq == '1h':
         if edition == '4.1':
