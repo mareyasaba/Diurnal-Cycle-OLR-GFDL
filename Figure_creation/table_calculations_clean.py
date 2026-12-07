@@ -13,7 +13,7 @@ home_dir = '/archive/Mareya.Saba/Saved_output_analysis/Project_diurnal_OLR/'
 
 
 # Defaults matching the current CERES full_result() NetCDF workflow.
-CERES_EDITION = '4.2'
+CERES_EDITION = '4.1'
 CERES_TIME_FREQ = '1h'
 CERES_YEAR_RANGE = (2000, 2014)
 
