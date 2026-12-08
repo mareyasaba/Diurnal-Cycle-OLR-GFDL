@@ -1,0 +1,45 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Data and outputs (live on /archive, never in the repo) ----
+*.nc
+*.nc4
+*.npy
+*.npz
+*.h5
+*.zarr/
+*.csv
+
+# ---- Figures written by the notebook ----
+*.png
+*.pdf
+*.svg
+*.eps
+
+# ---- xESMF regridding weight files ----
+bilinear_*.nc
+nearest_s2d_*.nc
+conservative_*.nc
+
+# ---- Logs / run output ----
+*.log
+nohup.out
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~
+
+# ---- Environments ----
+.env
+.venv/
+venv/
+
